@@ -2,212 +2,341 @@ import 'package:flutter/material.dart';
 
 import '../../../core/routing/routes.dart';
 import '../../../core/theming/app_colors.dart';
-import '../../../core/theming/styles.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  int _selectedIndex = 0;
+
+  void _onItemTapped(int index) {
+    if (index == _selectedIndex) return;
+    setState(() {
+      _selectedIndex = index;
+    });
+
+    switch (index) {
+      case 0:
+        // Already on Home / Dashboard
+        break;
+      case 1:
+        Navigator.pushReplacementNamed(context, Routes.customersScreen);
+        break;
+      case 2:
+        Navigator.pushReplacementNamed(context, Routes.campaignsScreen);
+        break;
+      case 3:
+        Navigator.pushReplacementNamed(context, Routes.reportsScreen);
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Churn Analytics Dashboard'),
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 0,
-      ),
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Column(
           children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(color: AppColors.primary),
-              child: Column(
+            // Top White Header Area
+            Container(
+              color: Colors.white,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 16.0,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Icon(Icons.analytics, color: Colors.white, size: 40),
-                  SizedBox(height: 12),
-                  Text(
-                    'Churn ML System',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Retention overview',
+                        style: TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.bold,
+                          color: ColorsManager.pine,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'IBM Telco sample · historical data',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: ColorsManager.forest,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 4),
-                  Text(
-                    'Admin Portal',
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
+                  IconButton(
+                    onPressed: () {},
+                    icon: const Icon(
+                      Icons.more_horiz,
+                      color: ColorsManager.pine,
+                      size: 28,
+                    ),
                   ),
                 ],
               ),
             ),
-            ListTile(
-              leading: const Icon(Icons.dashboard, color: AppColors.primary),
-              title: const Text('Dashboard'),
-              onTap: () => Navigator.pop(context),
-            ),
-            ListTile(
-              leading: const Icon(Icons.people, color: AppColors.primary),
-              title: const Text('Customers Management'),
-              onTap: () => Navigator.pushNamed(context, Routes.customersScreen),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.person_search,
-                color: AppColors.primary,
+
+            // Main Content Area (Ivory Background Container)
+            Expanded(
+              child: Container(
+                color: ColorsManager.ivory,
+                width: double.infinity,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Top Metric Cards Row
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _buildMetricCard(
+                              label: 'CUSTOMERS',
+                              value: '7,043',
+                              valueColor: ColorsManager.pine,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _buildMetricCard(
+                              label: 'CHURNED',
+                              value: '26.5%',
+                              valueColor: ColorsManager.burgundy,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Hero Dark Green Card ("Observe • Explain • Act")
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20.0),
+                        decoration: BoxDecoration(
+                          color: ColorsManager.pine,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Observe • Explain • Act',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: ColorsManager.mint,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            const Text(
+                              '1,869 churned',
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            const Text(
+                              '73.5% stayed in the source dataset',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.white70,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            // Mint Progress Bar
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(4),
+                              child: const LinearProgressIndicator(
+                                value: 0.265,
+                                minHeight: 8,
+                                backgroundColor: ColorsManager.forest,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  ColorsManager.mint,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Observed Churn Drivers Card
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20.0),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: ColorsManager.border.withValues(alpha: 0.8),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Observed churn drivers',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: ColorsManager.pine,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              'Not causal • derived from EDA',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: ColorsManager.forest,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+
+                            // Driver 1: Month-to-month
+                            _buildDriverRow('Month-to-month', '42.7%', 0.427),
+                            const SizedBox(height: 16),
+
+                            // Driver 2: Electronic check
+                            _buildDriverRow('Electronic check', '45.3%', 0.453),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+
+                      // Customers to Review Section Header
+                      const Text(
+                        'CUSTOMERS TO REVIEW • DEMO',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.8,
+                          color: ColorsManager.forest,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+
+                      // Customer Review Card
+                      InkWell(
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            Routes.customerDetailScreen,
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(14),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16.0,
+                            vertical: 14.0,
+                          ),
+                          decoration: BoxDecoration(
+                            color: ColorsManager.burgundy.withValues(
+                              alpha: 0.08,
+                            ),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: ColorsManager.burgundy.withValues(
+                                alpha: 0.25,
+                              ),
+                              width: 1.2,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Demo 001',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: ColorsManager.pine,
+                                    ),
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    'Month-to-month · 91% example risk',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: ColorsManager.forest,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              // HIGH Vertical Risk Tag Badge
+                              Column(
+                                children: [
+                                  _buildRiskChar('H'),
+                                  _buildRiskChar('I'),
+                                  _buildRiskChar('G'),
+                                  _buildRiskChar('H'),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-              title: const Text('Customer Details & Prediction'),
-              onTap: () =>
-                  Navigator.pushNamed(context, Routes.customerDetailScreen),
-            ),
-            ListTile(
-              leading: const Icon(Icons.cloud_upload, color: AppColors.primary),
-              title: const Text('Dataset Import (CSV)'),
-              onTap: () =>
-                  Navigator.pushNamed(context, Routes.datasetImportScreen),
-            ),
-            ListTile(
-              leading: const Icon(Icons.campaign, color: AppColors.primary),
-              title: const Text('Campaigns & Tracking'),
-              onTap: () => Navigator.pushNamed(context, Routes.campaignsScreen),
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.logout, color: Colors.red),
-              title: const Text('Logout', style: TextStyle(color: Colors.red)),
-              onTap: () =>
-                  Navigator.pushReplacementNamed(context, Routes.loginScreen),
             ),
           ],
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: ListView(
+
+      // Bottom Navigation Bar (White Background)
+      bottomNavigationBar: Container(
+        height: 72,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border(
+            top: BorderSide(
+              color: ColorsManager.border.withValues(alpha: 0.6),
+              width: 1.0,
+            ),
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF247CFF), Color(0xFF1B59C1)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'AI Churn Prediction Engine',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          'Real-time customer retention monitoring and automated risk analysis.',
-                          style: TextStyle(color: Colors.white70, fontSize: 13),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Icon(Icons.auto_graph, color: Colors.white, size: 50),
-                ],
-              ),
+            _buildNavItem(index: 0, icon: Icons.home_outlined, label: 'Home'),
+            _buildNavItem(
+              index: 1,
+              icon: Icons.tune_outlined,
+              label: 'Customers',
             ),
-            const SizedBox(height: 24),
-            Text('Overview Metrics', style: TextStyles.font24BlackBold),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildMetricCard(
-                    'Total Customers',
-                    '10,482',
-                    Icons.people_alt,
-                    AppColors.primary,
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _buildMetricCard(
-                    'High Risk (Churn)',
-                    '1,245',
-                    Icons.warning_amber_rounded,
-                    AppColors.red,
-                  ),
-                ),
-              ],
+            _buildNavItem(
+              index: 2,
+              icon: Icons.crop_square_outlined,
+              label: 'Campaigns',
             ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildMetricCard(
-                    'Active Campaigns',
-                    '4',
-                    Icons.campaign_outlined,
-                    AppColors.green,
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _buildMetricCard(
-                    'Model Accuracy',
-                    '92.4%',
-                    Icons.verified,
-                    Colors.purple,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 30),
-            Text('Quick Actions', style: TextStyles.font24BlackBold),
-            const SizedBox(height: 16),
-            ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                elevation: 2,
-              ),
-              onPressed: () =>
-                  Navigator.pushNamed(context, Routes.datasetImportScreen),
-              icon: const Icon(Icons.upload_file),
-              label: const Text(
-                'Import New Dataset (CSV)',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                side: const BorderSide(color: AppColors.primary, width: 1.5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-              ),
-              onPressed: () =>
-                  Navigator.pushNamed(context, Routes.customersScreen),
-              icon: const Icon(Icons.search),
-              label: const Text(
-                'Explore Customers & Predictions',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
+            _buildNavItem(
+              index: 3,
+              icon: Icons.bar_chart_outlined,
+              label: 'Reports',
             ),
           ],
         ),
@@ -215,49 +344,136 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMetricCard(
-    String title,
-    String value,
-    IconData icon,
-    Color color,
-  ) {
+  Widget _buildMetricCard({
+    required String label,
+    required String value,
+    required Color valueColor,
+  }) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.08),
-            spreadRadius: 2,
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: ColorsManager.border.withValues(alpha: 0.8),
+          width: 1.5,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 0.6,
+              color: ColorsManager.forest,
             ),
-            child: Icon(icon, color: color, size: 28),
           ),
-          const SizedBox(height: 16),
-          Text(title, style: TextStyles.font13GrayRegular),
-          const SizedBox(height: 6),
+          const SizedBox(height: 10),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 24,
+            style: TextStyle(
+              fontSize: 26,
               fontWeight: FontWeight.bold,
-              color: AppColors.darkBlue,
+              color: valueColor,
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildDriverRow(String label, String percentage, double progress) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+                color: ColorsManager.ink,
+              ),
+            ),
+            Text(
+              percentage,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+                color: ColorsManager.burgundy,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: LinearProgressIndicator(
+            value: progress,
+            minHeight: 6,
+            backgroundColor: ColorsManager.mint.withValues(alpha: 0.25),
+            valueColor: const AlwaysStoppedAnimation<Color>(
+              ColorsManager.burgundy,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRiskChar(String char) {
+    return Text(
+      char,
+      style: const TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w900,
+        color: ColorsManager.pine,
+        height: 1.1,
+      ),
+    );
+  }
+
+  Widget _buildNavItem({
+    required int index,
+    required IconData icon,
+    required String label,
+  }) {
+    final bool isSelected = _selectedIndex == index;
+    return InkWell(
+      onTap: () => _onItemTapped(index),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        decoration: isSelected
+            ? BoxDecoration(
+                color: ColorsManager.mint.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(16),
+              )
+            : null,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 20,
+              color: isSelected ? ColorsManager.pine : ColorsManager.forest,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                color: isSelected ? ColorsManager.pine : ColorsManager.forest,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,3 +1,7 @@
+import '../../../core/networking/api_service.dart';
+
 class CustomerDetailRepo {
-  // TODO: Add customer detail repo
+  final ApiService apiService;
+
+  CustomerDetailRepo(this.apiService);
 }

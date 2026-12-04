@@ -1,179 +1,305 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing/routes.dart';
 import '../../../core/theming/app_colors.dart';
-import '../../../core/theming/styles.dart';
 
-class CustomerDetailScreen extends StatelessWidget {
+class CustomerDetailScreen extends StatefulWidget {
   const CustomerDetailScreen({super.key});
+
+  @override
+  State<CustomerDetailScreen> createState() => _CustomerDetailScreenState();
+}
+
+class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
+  final int _selectedNavIndex = 1; // Customers tab active
+
+  void _onItemTapped(int index) {
+    switch (index) {
+      case 0:
+        Navigator.pushReplacementNamed(context, Routes.dashboardScreen);
+        break;
+      case 1:
+        Navigator.pushReplacementNamed(context, Routes.customersScreen);
+        break;
+      case 2:
+        Navigator.pushReplacementNamed(context, Routes.campaignsScreen);
+        break;
+      case 3:
+        Navigator.pushReplacementNamed(context, Routes.reportsScreen);
+        break;
+    }
+  }
+
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Customer Details & Prediction'),
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20.0),
+      backgroundColor: Colors.white,
+      body: SafeArea(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Top White Header Area
             Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.red.withValues(alpha: 0.15),
-                    AppColors.red.withValues(alpha: 0.05),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.red.withValues(alpha: 0.3)),
+              color: Colors.white,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 16.0,
               ),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: AppColors.red.withValues(alpha: 0.2),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.warning_amber_rounded,
-                      color: AppColors.red,
-                      size: 36,
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Demo 001',
+                        style: TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.bold,
+                          color: ColorsManager.pine,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'Customer snapshot · illustrative',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: ColorsManager.forest,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                  IconButton(
+                    onPressed: () {},
+                    icon: const Icon(
+                      Icons.more_horiz,
+                      color: ColorsManager.pine,
+                      size: 28,
                     ),
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Churn Probability: 84.5%',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.red,
+                ],
+              ),
+            ),
+
+            // Main Content Area (Ivory Background Container)
+            Expanded(
+              child: Container(
+                color: ColorsManager.ivory,
+                width: double.infinity,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Hero Churn Score Card
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20.0),
+                        decoration: BoxDecoration(
+                          color: ColorsManager.burgundy.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: ColorsManager.burgundy.withValues(
+                              alpha: 0.25,
+                            ),
+                            width: 1.2,
                           ),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Status: High Risk of Churning',
-                          style: TextStyles.font13GrayRegular,
+                        child: const Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'ILLUSTRATIVE CHURN SCORE',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.8,
+                                color: ColorsManager.burgundy,
+                              ),
+                            ),
+                            SizedBox(height: 12),
+                            Text(
+                              '91%',
+                              style: TextStyle(
+                                fontSize: 42,
+                                fontWeight: FontWeight.bold,
+                                color: ColorsManager.burgundy,
+                                height: 1.0,
+                              ),
+                            ),
+                            SizedBox(height: 16),
+                            Text(
+                              'HIGH RISK',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.8,
+                                color: ColorsManager.burgundy,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text('Customer Profile', style: TextStyles.font24BlackBold),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withValues(alpha: 0.08),
-                    spreadRadius: 2,
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  _buildDetailRow('Customer ID', 'CUST-1048'),
-                  const Divider(height: 20),
-                  _buildDetailRow('Age', '42'),
-                  const Divider(height: 20),
-                  _buildDetailRow('Tenure', '3 Years'),
-                  const Divider(height: 20),
-                  _buildDetailRow('Account Balance', '\$45,200'),
-                  const Divider(height: 20),
-                  _buildDetailRow('Num of Products', '2'),
-                  const Divider(height: 20),
-                  _buildDetailRow('Active Member', 'No'),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              'Key Influential Factors (SHAP)',
-              style: TextStyles.font24BlackBold,
-            ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withValues(alpha: 0.08),
-                    spreadRadius: 2,
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  _buildFactorBar(
-                    'Low Activity & Engagement',
-                    0.45,
-                    AppColors.red,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildFactorBar(
-                    'Account Balance Decreasing',
-                    0.30,
-                    Colors.orange,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildFactorBar(
-                    'Support Tickets Unresolved',
-                    0.15,
-                    Colors.amber,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 30),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  elevation: 2,
-                ),
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Retention campaign offer triggered successfully!',
                       ),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.local_offer),
-                label: const Text(
-                  'Send Special Retention Offer',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      const SizedBox(height: 16),
+
+                      // Account Signals Card
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20.0),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: ColorsManager.border.withValues(alpha: 0.6),
+                            width: 1.0,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Account signals',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: ColorsManager.pine,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              'Feature values are demonstration data',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: ColorsManager.forest,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+
+                            // Signal Rows
+                            _buildSignalRow('Contract', 'Month-to-month'),
+                            const SizedBox(height: 14),
+                            _buildSignalRow('Tenure', '3 months'),
+                            const SizedBox(height: 14),
+                            _buildSignalRow('Service', 'Fiber optic'),
+                            const SizedBox(height: 14),
+                            _buildSignalRow('Payment', 'Electronic check'),
+                            const SizedBox(height: 14),
+                            _buildSignalRow('Charges', '\$92.40 / month'),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Suggested Next Step Card
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(20.0),
+                        decoration: BoxDecoration(
+                          color: ColorsManager.mint.withValues(alpha: 0.25),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: ColorsManager.mint.withValues(alpha: 0.4),
+                            width: 1.0,
+                          ),
+                        ),
+                        child: const Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Suggested next step',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: ColorsManager.pine,
+                              ),
+                            ),
+                            SizedBox(height: 6),
+                            Text(
+                              'Analyst review of the plan and support needs.',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: ColorsManager.forest,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Explain Prediction Primary Action Button
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: ColorsManager.pine,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            elevation: 0,
+                          ),
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              Routes.explainabilityScreen,
+                            );
+                          },
+                          child: const Text(
+                            'Explain prediction',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+            ),
+          ],
+        ),
+      ),
+
+      // Bottom Navigation Bar
+      bottomNavigationBar: Container(
+        height: 72,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border(
+            top: BorderSide(
+              color: ColorsManager.border.withValues(alpha: 0.6),
+              width: 1.0,
+            ),
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            _buildNavItem(index: 0, icon: Icons.home_outlined, label: 'Home'),
+            _buildNavItem(
+              index: 1,
+              icon: Icons.tune_outlined,
+              label: 'Customers',
+            ),
+            _buildNavItem(
+              index: 2,
+              icon: Icons.crop_square_outlined,
+              label: 'Campaigns',
+            ),
+            _buildNavItem(
+              index: 3,
+              icon: Icons.bar_chart_outlined,
+              label: 'Reports',
             ),
           ],
         ),
@@ -181,46 +307,67 @@ class CustomerDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRow(String label, String value) {
+  Widget _buildSignalRow(String label, String value) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: TextStyles.font13GrayRegular),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: ColorsManager.ink,
+          ),
+        ),
         Text(
           value,
           style: const TextStyle(
+            fontSize: 14,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkBlue,
-            fontSize: 15,
+            color: ColorsManager.pine,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildFactorBar(String factor, double weight, Color color) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget _buildNavItem({
+    required int index,
+    required IconData icon,
+    required String label,
+  }) {
+    final bool isSelected = _selectedNavIndex == index;
+    return InkWell(
+      onTap: () => _onItemTapped(index),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        decoration: isSelected
+            ? BoxDecoration(
+                color: ColorsManager.mint.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(16),
+              )
+            : null,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(factor, style: const TextStyle(fontWeight: FontWeight.w500)),
+            Icon(
+              icon,
+              size: 20,
+              color: isSelected ? ColorsManager.pine : ColorsManager.forest,
+            ),
+            const SizedBox(height: 4),
             Text(
-              '${(weight * 100).toInt()}%',
-              style: TextStyle(fontWeight: FontWeight.bold, color: color),
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                color: isSelected ? ColorsManager.pine : ColorsManager.forest,
+              ),
             ),
           ],
         ),
-        const SizedBox(height: 6),
-        LinearProgressIndicator(
-          value: weight,
-          backgroundColor: AppColors.lighterGray,
-          color: color,
-          minHeight: 10,
-          borderRadius: BorderRadius.circular(5),
-        ),
-      ],
+      ),
     );
   }
 }

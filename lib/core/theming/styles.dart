@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'app_colors.dart';
 
 class TextStyles {
@@ -11,13 +12,13 @@ class TextStyles {
   static TextStyle font32BlueBold = TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.bold,
-    color: AppColors.primary,
+    color: ColorsManager.primary,
   );
 
   static TextStyle font13GrayRegular = TextStyle(
     fontSize: 13,
     fontWeight: FontWeight.normal,
-    color: AppColors.gray,
+    color: ColorsManager.gray,
   );
 
   static TextStyle font16WhiteMedium = TextStyle(

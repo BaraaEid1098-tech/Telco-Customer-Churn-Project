@@ -1,10 +1,12 @@
 class ApiConstants {
-  static const String apiBaseUrl =
-      "https://api.example.com/"; // TODO: Update with your backend URL
-  static const String login = "api/auth/login/";
-  static const String customers = "api/customers/";
-  static const String importCustomers = "api/imports/customers/";
-  static const String campaigns = "api/campaigns/";
+  static const String apiBaseUrl = "http://10.0.2.2:5000/";
+  static const String login = "api/auth/login";
+  static const String register = "api/auth/register";
+  static const String dashboardSummary = "api/dashboard/summary";
+  static const String dashboardDrivers = "api/dashboard/drivers";
+  static const String customers = "api/customers";
+  static const String importUpload = "api/imports/upload";
+  static const String campaigns = "api/campaigns";
 }
 
 class ApiErrors {

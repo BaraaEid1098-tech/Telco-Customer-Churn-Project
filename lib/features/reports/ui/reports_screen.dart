@@ -229,6 +229,33 @@ class _ReportsScreenState extends State<ReportsScreen> {
                           ],
                         ),
                       ),
+                      const SizedBox(height: 16),
+
+                      // Next Action Button -> Workspace Settings
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: ColorsManager.pine,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            elevation: 0,
+                          ),
+                          onPressed: () {
+                            Navigator.pushNamed(context, Routes.settingsScreen);
+                          },
+                          child: const Text(
+                            'Next: Workspace settings',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),

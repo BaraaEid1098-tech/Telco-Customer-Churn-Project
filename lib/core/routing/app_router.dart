@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../features/campaigns/ui/campaigns_screen.dart';
+import '../../features/campaigns/ui/new_campaign_screen.dart';
 import '../../features/campaigns/ui/outcome_tracking_screen.dart';
 import '../../features/customer_details/ui/customer_detail_screen.dart';
 import '../../features/customer_details/ui/explainability_screen.dart';
@@ -29,6 +30,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const DatasetImportScreen());
       case Routes.campaignsScreen:
         return MaterialPageRoute(builder: (_) => const CampaignsScreen());
+      case Routes.newCampaignScreen:
+        return MaterialPageRoute(builder: (_) => const NewCampaignScreen());
       case Routes.outcomeTrackingScreen:
         return MaterialPageRoute(builder: (_) => const OutcomeTrackingScreen());
       case Routes.reportsScreen:

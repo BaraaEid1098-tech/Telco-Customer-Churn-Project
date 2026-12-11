@@ -55,12 +55,7 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
   }
 
   void _createNewCampaign() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('New retention campaign draft created!'),
-        backgroundColor: ColorsManager.pine,
-      ),
-    );
+    Navigator.pushNamed(context, Routes.newCampaignScreen);
   }
 
   @override

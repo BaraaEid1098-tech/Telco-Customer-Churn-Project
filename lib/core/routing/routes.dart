@@ -9,4 +9,5 @@ class Routes {
   static const String outcomeTrackingScreen = '/outcomeTrackingScreen';
   static const String reportsScreen = '/reportsScreen';
   static const String settingsScreen = '/settingsScreen';
+  static const String newCampaignScreen = '/newCampaignScreen';
 }

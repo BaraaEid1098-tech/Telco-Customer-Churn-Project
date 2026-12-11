@@ -260,6 +260,36 @@ class _ExplainabilityScreenState extends State<ExplainabilityScreen> {
                           ],
                         ),
                       ),
+                      const SizedBox(height: 16),
+
+                      // Next Action Button -> Import Customers
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: ColorsManager.pine,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            elevation: 0,
+                          ),
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              Routes.datasetImportScreen,
+                            );
+                          },
+                          child: const Text(
+                            'Next: Import customers',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),

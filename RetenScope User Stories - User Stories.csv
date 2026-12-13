@@ -1,0 +1,49 @@
+ID,As a <user type>,I want to <perform some task>,so that I can <achieve some goal>,Priority
+1,Retention Analyst,create an account with my email and password and sign in after registration,start using the live RetenScope workspace,1
+2,Retention Analyst,"upload a Telco-format customer CSV, including rows with unknown churn or total charges",add customer records for churn analysis in bulk,2
+3,Data Steward,retrieve a customer record by ID through the API,"review the stored demographics, subscription, billing, and known churn details",3
+4,Retention Analyst,sign in with my email and password to open the dashboard and see my account email,access the protected workspace using the correct account,4
+5,Retention Analyst,run and save a live churn prediction for a selected customer,"see the churn probability, risk band, and model version before taking action",5
+6,Retention Analyst,view the five largest SHAP contributions for the latest prediction as signed bars,see which features pushed the churn score up or down and by how much,6
+7,Retention Analyst,"create a draft campaign with a name, type, dates, and an optional description and budget",plan a retention initiative before making it active,7
+8,Retention Analyst,enroll a selected customer in a campaign with optional offer details and link the latest saved prediction when available,target outreach and keep the score that informed the enrollment,8
+9,Retention Analyst,"save contact status, contact date, outcome, and notes for each enrolled customer","track outreach and record the outcome as Unknown, Retained, Churned, or NotInterested",9
+10,Retention Analyst,"view customer totals, known churn and its rate, high-risk prediction count, average monthly charges, active campaigns, and total predictions",monitor recorded churn and the workload for retention,10
+11,Retention Analyst,"compare held-out model results in Reports by recall, precision, F1, ROC-AUC, PR-AUC, accuracy, threshold, and confusion counts",evaluate how the models trade off missed churn and false alerts,11
+12,Retention Analyst,sign out and clear my browser session's access token,end my access before leaving the workspace,12
+13,Retention Analyst,resume the workspace after reloading with a valid session and return to sign-in if the session is invalid,continue working or regain access when my session ends,13
+14,Retention Analyst,"search the customer list by code, contract, or gender and see the latest score and risk",find an account to review and identify customers who still need scoring,14
+15,Retention Analyst,open Customer 360 for a selected customer,"review tenure, contract, monthly charges, payment method, and the latest score in one place",15
+16,Data Steward,create an individual customer record through the API under a unique customer code,add an account outside a CSV import,16
+17,Data Steward,update an existing customer's profile and actual churn label through the API,correct the inputs used for future scores and known churn reporting,17
+18,Data Steward,delete a customer without campaign memberships through the API,remove an invalid record and its saved predictions while protecting linked campaign records,18
+19,Retention Analyst,review imported and skipped row counts and up to 100 row-level CSV errors,correct invalid entries and identify duplicate customer codes after an import,19
+20,API Integrator,list saved predictions and retrieve one by ID through the API,"review past scores with their timestamps, model versions, and explanations",20
+21,Retention Analyst,"list and refresh campaigns with their type, dates, and status",find the campaign I want to review or work on,21
+22,API Integrator,retrieve a campaign by ID through the API,"read its full configuration, including description and budget",22
+23,Retention Analyst,"change a campaign's status among Draft, Active, Completed, and Cancelled",keep its recorded status aligned with the team's work,23
+24,API Integrator,"update a campaign's name, description, type, dates, budget, and status through the API",keep the campaign configuration current as plans change,24
+25,API Integrator,delete a campaign and its enrollment records through the API,remove a campaign created in error,25
+26,Retention Analyst,"open a campaign's audience and review members, linked predictions, contact details, offers, and saved outcomes",see who is enrolled and where outreach stands,26
+27,Retention Analyst,"inspect the active model, version, cost-tuned threshold, and false-negative and false-positive cost weights",understand which model provides the scores and how its evaluation threshold was chosen,27
+28,ML Engineer,retrieve the model registry and both default and cost-tuned evaluation results through the API,compare thresholds for the same model and inspect its training configuration,28
+29,Retention Analyst,set and save the API address from the sign-in screen or Model & Settings,connect the browser to the intended RetenScope environment,29
+30,Retention Analyst,test the API and ML service connections and see their individual health statuses,identify which service is unavailable when live data or predictions fail,30
+31,Retention Analyst,open the workspace navigation from a narrow screen,"reach customer, campaign, and reporting pages on a mobile device",31
+32,API Integrator,submit one validated Telco feature record directly to the ML API,"assess churn probability, risk, and contributing factors before importing the customer",32
+33,API Integrator,submit an array of Telco feature records to the ML batch endpoint,score multiple customers in one request,33
+34,ML Engineer,choose a registered model for a single or batch scoring request,compare predictions against the default model for the same inputs,34
+35,API Integrator,authenticate with the Identity API and renew access using a valid refresh token,keep making protected API requests as access tokens expire,35
+36,API Account Holder,view my account email and confirmation status and change my password with my current password through the Identity API,review and maintain my own credentials,36
+37,API Account Holder,manage authenticator-based two-factor authentication and recovery codes through the Identity API,add a second verification step and recover access when the authenticator is unavailable,37
+38,Data Scientist,"profile the Telco dataset and inspect churn by contract, internet service, and payment method in the exploration notebook","understand the source data, clean billing and service fields, and verify the model feature layout",38
+39,Data Scientist,"run the logistic regression reference notebook and review its metrics, confusion matrix, and feature coefficients",establish an interpretable baseline for churn prediction,39
+40,ML Engineer,"retrain the churn models and regenerate the saved preprocessing, models, data splits, and evaluation artifacts",reproduce the training run and give the ML service compatible inputs,40
+41,ML Engineer,select thresholds and a default model using training-only predictions and evaluate them on a held-out dataset,weigh missed churn against false alerts and reserve the test set for final evaluation,41
+42,ML Engineer,generate an offline SHAP example for the selected model and verify the tree model explanations,check that the trained artifacts can explain an individual score,42
+43,System Operator,"start the UI, API, ML service, SQL Server, and Redis together with Docker Compose",run a complete local RetenScope environment,43
+44,System Operator,initialize SQL Server from the bundled database backup on first startup and retain the data volume,start with the project database and keep records across normal container replacements,44
+45,System Operator,configure the backend's ML service address and allowed frontend origins,connect the deployed UI and API to the intended services,45
+46,API Integrator,browse and try the documented ASP.NET API routes in Swagger during development,check authentication and request or response formats while integrating,46
+47,System Operator,"inspect API request logs for methods, paths, status codes, and durations",diagnose service errors and slow requests,47
+48,Retention Analyst,"see validation, conflict, or service errors when a workspace action fails",know whether to correct the input or retry when the service is available,48

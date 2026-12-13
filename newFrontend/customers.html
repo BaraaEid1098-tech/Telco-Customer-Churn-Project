@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer intelligence | RetenScope</title>
+  <link rel="icon" type="image/svg+xml" href="assets/RetenScope_Symbol_Primary.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body data-page="customers">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">
+        <img src="assets/RetenScope_Symbol_Inverse.svg" alt="">
+        <span><strong>RetenScope</strong><small>AI RETENTION</small></span>
+      </a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+          <a class="nav-link" href="index.html"><span aria-hidden="true">◉</span>Overview</a>
+          <a class="nav-link active" href="customers.html" aria-current="page"><span aria-hidden="true">☷</span>Customers</a>
+          <a class="nav-link" href="customer.html"><span aria-hidden="true">◎</span>Customer 360</a>
+          <a class="nav-link" href="explain.html"><span aria-hidden="true">✧</span>Explanations</a>
+          <a class="nav-link" href="import.html"><span aria-hidden="true">⇧</span>Data Import</a>
+          <a class="nav-link" href="campaigns.html"><span aria-hidden="true">▣</span>Campaigns</a>
+          <a class="nav-link" href="new-campaign.html"><span aria-hidden="true">＋</span>New Campaign</a>
+          <a class="nav-link" href="outcomes.html"><span aria-hidden="true">↗</span>Outcomes</a>
+          <a class="nav-link" href="reports.html"><span aria-hidden="true">▥</span>Reports</a>
+          <a class="nav-link" href="settings.html"><span aria-hidden="true">⚙</span>Settings</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div><h1>Customer intelligence</h1><p>Find customers and review their latest saved scores.</p></div>
+        <div class="account" id="account" hidden><span id="accountEmail"></span><button id="signOut" class="button small" type="button">Sign out</button></div>
+      </header>
+      <div class="page-body" hidden id="pageBody">
+        <div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="card">
+          <div class="toolbar">
+            <label class="field-grow"><span class="label">Search customers</span><input id="searchCustomers" type="search" placeholder="Customer code, contract or gender"></label>
+            <label><span class="label">Risk level</span>
+              <select id="riskFilter"><option value="">All levels</option><option>High</option><option>Medium</option><option>Low</option><option>Unscored</option></select>
+            </label>
+            <a href="edit-customer.html" class="button primary">Add customer</a>
+          </div>
+          <div class="table-wrapper"><table id="customerTable">
+            <thead><tr><th>Customer</th><th>Contract</th><th>Tenure</th><th>Monthly charges</th><th>Risk</th><th>Open</th></tr></thead>
+            <tbody><tr><td colspan="6">Loading customers…</td></tr></tbody>
+          </table></div>
+          <div class="pagination">
+            <p class="subtext" id="customerCount" aria-live="polite"></p>
+            <button class="button small" id="previousCustomers" type="button" disabled>Previous</button>
+            <button class="button small" id="nextCustomers" type="button" disabled>Next</button>
+          </div>
+        </section>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to connect to RetenScope.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>

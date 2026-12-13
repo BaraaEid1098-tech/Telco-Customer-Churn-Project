@@ -89,7 +89,7 @@ services:
 
   ui:
     build:
-      context: ./UI
+      context: ./newFrontend
       dockerfile: Dockerfile
     container_name: churn-ui
     depends_on:

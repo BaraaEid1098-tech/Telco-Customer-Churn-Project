@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in to RetenScope | RetenScope</title>
+  <link rel="icon" type="image/svg+xml" href="assets/RetenScope_Symbol_Primary.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body data-page="login">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">
+        <img src="assets/RetenScope_Symbol_Inverse.svg" alt="">
+        <span><strong>RetenScope</strong><small>AI RETENTION</small></span>
+      </a>
+
+    </aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div><h1>Sign in to RetenScope</h1><p>Access customer records, churn predictions, and retention campaigns.</p></div>
+
+      </header>
+      <div class="page-body" id="pageBody">
+        <div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="card auth-card">
+          <form id="authForm">
+            <label>Email<input type="email" name="email" autocomplete="username" required></label>
+            <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+            <details><summary>API connection</summary><label class="section-space">API base URL<input type="url" name="apiBase" required></label></details>
+            <div class="actions">
+              <button type="submit" class="button primary" value="login">Sign in</button>
+              <button type="submit" class="button" value="register">Create account</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to connect to RetenScope.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>

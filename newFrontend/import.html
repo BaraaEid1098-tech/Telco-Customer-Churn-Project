@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data import | RetenScope</title>
+  <link rel="icon" type="image/svg+xml" href="assets/RetenScope_Symbol_Primary.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body data-page="import">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">
+        <img src="assets/RetenScope_Symbol_Inverse.svg" alt="">
+        <span><strong>RetenScope</strong><small>AI RETENTION</small></span>
+      </a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+          <a class="nav-link" href="index.html"><span aria-hidden="true">◉</span>Overview</a>
+          <a class="nav-link" href="customers.html"><span aria-hidden="true">☷</span>Customers</a>
+          <a class="nav-link" href="customer.html"><span aria-hidden="true">◎</span>Customer 360</a>
+          <a class="nav-link" href="explain.html"><span aria-hidden="true">✧</span>Explanations</a>
+          <a class="nav-link active" href="import.html" aria-current="page"><span aria-hidden="true">⇧</span>Data Import</a>
+          <a class="nav-link" href="campaigns.html"><span aria-hidden="true">▣</span>Campaigns</a>
+          <a class="nav-link" href="new-campaign.html"><span aria-hidden="true">＋</span>New Campaign</a>
+          <a class="nav-link" href="outcomes.html"><span aria-hidden="true">↗</span>Outcomes</a>
+          <a class="nav-link" href="reports.html"><span aria-hidden="true">▥</span>Reports</a>
+          <a class="nav-link" href="settings.html"><span aria-hidden="true">⚙</span>Settings</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div><h1>Data import</h1><p>Upload Telco-format customer records for server-side validation.</p></div>
+        <div class="account" id="account" hidden><span id="accountEmail"></span><button id="signOut" class="button small" type="button">Sign out</button></div>
+      </header>
+      <div class="page-body" hidden id="pageBody">
+        <div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="two-columns">
+          <article class="card">
+            <h2>Customer CSV</h2>
+            <form id="importForm">
+              <label for="csvFile">Select file</label>
+              <input type="file" id="csvFile" name="file" accept=".csv,text/csv" required>
+              <button class="button primary" type="submit">Import CSV</button>
+            </form>
+          </article>
+          <article class="card" id="importResult" aria-live="polite">
+            <h2>Import results</h2><p class="subtext">Imported and skipped rows will appear here.</p>
+          </article>
+        </section>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to connect to RetenScope.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>

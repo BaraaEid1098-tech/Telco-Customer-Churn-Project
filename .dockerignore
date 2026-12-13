@@ -17,10 +17,10 @@ __pycache__/
 **/.ipynb_checkpoints/
 DB/
 ML/
-UI/*
-!UI/index.html
-!UI/app.js
-!UI/styles.css
-!UI/integration.css
-!UI/assets/
-!UI/assets/**
+UI/
+newFrontend/*
+!newFrontend/*.html
+!newFrontend/*.js
+!newFrontend/*.css
+!newFrontend/assets/
+!newFrontend/assets/**

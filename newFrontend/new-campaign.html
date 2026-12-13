@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New campaign | RetenScope</title>
+  <link rel="icon" type="image/svg+xml" href="assets/RetenScope_Symbol_Primary.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body data-page="new-campaign">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">
+        <img src="assets/RetenScope_Symbol_Inverse.svg" alt="">
+        <span><strong>RetenScope</strong><small>AI RETENTION</small></span>
+      </a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+          <a class="nav-link" href="index.html"><span aria-hidden="true">◉</span>Overview</a>
+          <a class="nav-link" href="customers.html"><span aria-hidden="true">☷</span>Customers</a>
+          <a class="nav-link" href="customer.html"><span aria-hidden="true">◎</span>Customer 360</a>
+          <a class="nav-link" href="explain.html"><span aria-hidden="true">✧</span>Explanations</a>
+          <a class="nav-link" href="import.html"><span aria-hidden="true">⇧</span>Data Import</a>
+          <a class="nav-link" href="campaigns.html"><span aria-hidden="true">▣</span>Campaigns</a>
+          <a class="nav-link active" href="new-campaign.html" aria-current="page"><span aria-hidden="true">＋</span>New Campaign</a>
+          <a class="nav-link" href="outcomes.html"><span aria-hidden="true">↗</span>Outcomes</a>
+          <a class="nav-link" href="reports.html"><span aria-hidden="true">▥</span>Reports</a>
+          <a class="nav-link" href="settings.html"><span aria-hidden="true">⚙</span>Settings</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="page-header">
+        <div><h1>New campaign</h1><p>Define the offer, schedule, and budget for a retention campaign.</p></div>
+        <div class="account" id="account" hidden><span id="accountEmail"></span><button id="signOut" class="button small" type="button">Sign out</button></div>
+      </header>
+      <div class="page-body" hidden id="pageBody">
+        <div id="status" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="card"><form id="campaignForm" hidden>
+          <div class="form-grid">
+            <label>Campaign name<input name="name" type="text" maxlength="150" required></label>
+            <label>Campaign type<input name="campaignType" type="text" maxlength="50" placeholder="e.g. Plan renewal" required></label>
+            <label>Start date<input name="startDate" type="date" required></label>
+            <label>End date<input name="endDate" type="date" required></label>
+            <label>Budget<input name="budget" type="number" min="0" max="9999999999.99" step="0.01"></label>
+            <label id="campaignStatus" hidden>Status<select name="status"><option>Draft</option><option>Active</option><option>Completed</option><option>Cancelled</option></select></label>
+            <label class="full-width">Description<textarea name="description" maxlength="1000"></textarea></label>
+          </div>
+          <div class="actions"><button type="submit" class="button primary">Save campaign</button><a class="button" href="campaigns.html">Cancel</a><button type="button" class="button danger" id="deleteCampaign" hidden>Delete campaign</button></div>
+        </form></section>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to connect to RetenScope.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>

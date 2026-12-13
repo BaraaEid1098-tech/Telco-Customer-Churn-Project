@@ -5,7 +5,7 @@ A GitHub-ready monorepo for customer churn data exploration, reproducible model 
 ## Architecture
 
 ```text
-RetenScope Web UI (UI/)
+RetenScope Web UI (newFrontend/)
           |
           v
 ASP.NET Core 9 API (BackEnd/Churn.API)
@@ -17,7 +17,7 @@ SQL Server   Redis     FastAPI ML Service
                    Model artifacts  SHAP
 ```
 
-- **RetenScope Web UI:** static HTML/CSS/JavaScript client in `UI/` for analyst authentication, customer scoring, SHAP explanations, imports, campaigns, and outcomes.
+- **RetenScope Web UI:** static HTML/CSS/JavaScript client in `newFrontend/` for analyst authentication, customer scoring, SHAP explanations, imports, campaigns, and outcomes.
 - **ASP.NET Core API:** Clean Architecture projects under `BackEnd/`; owns customer, prediction, campaign, authentication, and dashboard endpoints.
 - **FastAPI ML service:** `ML/app/`; loads the checked-in preprocessing contract and trained models and serves predictions and SHAP explanations.
 - **SQL Server 2022:** stores customers, predictions, campaigns, and campaign outcomes. Compose restores the included backup on first startup.
@@ -44,12 +44,12 @@ ML/
   training/                   reproducible training/evaluation script
   Dockerfile
   requirements.txt
-UI/
-  app.js                       Static UI and API client
-  assets/                      Brand logos and tokens
-  Dockerfile                   Nginx static hosting
-  integration.css
-  index.html
+newFrontend/
+  *.html                      Workspace pages
+  api.js                      API connection and session management
+  script.js                   Page initialization and workspace views
+  assets/                     Brand logos
+  Dockerfile                  Nginx static hosting and API proxy
   nginx.conf
 scripts/
   restore-db.sh
@@ -119,9 +119,9 @@ Service URLs:
 | SQL Server | `127.0.0.1:1433` |
 | Redis | Compose network only, `redis:6379` |
 
-The API connects to the ML service at `http://ml-service:8000/` over the Compose network. Set `ML_SERVICE_BASE_URL` only when intentionally overriding that address. The browser uses the API as its entry point; authenticated `/api/ml/models` and public `/api/ml/health` proxy requests to FastAPI within the Compose network. CORS allows the configured local frontend origins and `https://miqnaas.github.io`; additional origins can be set using `Cors:AllowedOrigins` or comma-separated `CORS_ALLOWED_ORIGINS`. The SQL port is bound to loopback; the UI, ML and API ports are published on the host.
+The API connects to the ML service at `http://ml-service:8000/` over the Compose network. Set `ML_SERVICE_BASE_URL` only when intentionally overriding that address. The web UI proxies requests to the ASP.NET Core API on the same origin. Authenticated `/api/ml/models` and public `/api/ml/health` proxy requests to FastAPI within the Compose network. CORS allows the configured local frontend origins and `https://miqnaas.github.io`; additional origins can be set using `Cors:AllowedOrigins` or comma-separated `CORS_ALLOWED_ORIGINS`. The SQL port is bound to loopback; the UI, ML and API ports are published on the host.
 
-Open the UI at `http://localhost:8081` and sign in with an analyst account, or select demo mode to explore clearly labeled sample data. For local static development, run `cd UI && python -m http.server 5500`. The API address defaults to `http://localhost:8080` and can be changed on the sign-in page or under Settings. GitHub Pages serves only the UI; live use requires a publicly reachable HTTPS API and an allowed CORS origin.
+Open the UI at `http://localhost:8081` and sign in or create an analyst account. For local static development, run `python -m http.server 5500 --directory newFrontend` from the repository root. At port 5500, the frontend defaults to the API on port 8080. For a separately hosted static site, set the deployed HTTPS API base URL in **API connection** on the sign-in page or in **Settings**, and allow the site's origin in the API CORS configuration.
 
 The SQL data volume persists across normal container replacement. Avoid `docker compose down -v` unless you intentionally want to delete that database volume. The API does not automatically apply EF Core migrations at startup; its database must match the checked-in schema/backup.
 
@@ -145,7 +145,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 
 ## API endpoints
 
-Most ASP.NET application endpoints require a bearer token. The Identity endpoints are mapped by ASP.NET Core Identity (`POST /register`, `POST /login`); Swagger supports bearer authentication.
+Most ASP.NET application endpoints require a bearer token. ASP.NET Core Identity provides `POST /register`, `POST /login`, and `POST /refresh`. Swagger supports bearer authentication.
 
 | Service | Method and route | Description |
 |---|---|---|
